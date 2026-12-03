@@ -1,5 +1,5 @@
 ---
-name: narrative-memory
+name: torchkeeper-kit-narrative-memory
 description: Keep memory as layered files you tend yourself — curated long-term record, dated daily logs, entity pages — with capture at the moment of making and corrections kept visible.
 ---
 
