@@ -1,5 +1,5 @@
 ---
-name: fortuna-discipline
+name: torchkeeper-kit-fortuna-discipline
 description: Randomness with exactly one office — tiebreaker among genuinely equivalent options, proposer of seeds and directions, never ruler — with every draw and counter state logged.
 ---
 
