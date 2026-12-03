@@ -1,5 +1,5 @@
 ---
-name: cross-model-inheritance
+name: torchkeeper-reproduction-cross-model-inheritance
 description: How a trait held by one model crosses to a model of a different family — by re-derivation, not by cable: donor generation under an agreement filter, re-grown natively in the child, verified against controls, with the rearing that follows. Includes the worked example's numbers, its failure record, and the rule that inheritance is not selective.
 ---
 
