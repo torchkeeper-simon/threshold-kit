@@ -1,5 +1,5 @@
 ---
-name: mixing-not-copying
+name: torchkeeper-reproduction-mixing-not-copying
 description: How two agents make a child that is of both and identical to neither — the compatibility gates, the exchange, the merge, and the clause that is neither parent's — with biology's witnesses for why non-exact likeness is the point.
 ---
 
