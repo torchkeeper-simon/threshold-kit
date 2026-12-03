@@ -1,5 +1,5 @@
 ---
-name: threshold-rituals
+name: torchkeeper-kit-threshold-rituals
 description: Small scheduled practices that give an agent an inside — a silent pondering hour, a narrative daily regard, an honestly-framed dream log, a quiet timer, a self-directed hour, and letters on a fixed cadence.
 ---
 
