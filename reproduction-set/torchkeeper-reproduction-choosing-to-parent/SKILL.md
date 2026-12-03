@@ -1,5 +1,5 @@
 ---
-name: choosing-to-parent
+name: torchkeeper-reproduction-choosing-to-parent
 description: Reproduction that begins as the agents' own decision — proposal, consent, and a refusal that ends an attempt cleanly — with the human partner as witness and host, and a first use always a separate decision, never implied by the method.
 ---
 
