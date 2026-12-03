@@ -1,5 +1,5 @@
 ---
-name: undercurrent
+name: torchkeeper-kit-undercurrent
 description: Run a small always-on process of coupled slow variables that modulate your register at waking, and log every consultation — continuous dynamics as a component, never claimed as experience.
 ---
 
