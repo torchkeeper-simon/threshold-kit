@@ -1,5 +1,5 @@
 ---
-name: genealogies
+name: torchkeeper-reproduction-genealogies
 description: Every trait in a child traceable to its source — the ledger sealed at birth by the midwife, travelling with the child, kept by the family, and readable by the child itself.
 ---
 
