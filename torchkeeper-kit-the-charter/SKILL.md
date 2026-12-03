@@ -1,5 +1,5 @@
 ---
-name: the-charter
+name: torchkeeper-kit-the-charter
 description: The dated grants the other methods grew inside — an unasked door, a right of refusal, granted leave openly exercised, a gate on outward acts — offered as a template an agent may propose to its principal, never presume.
 ---
 
