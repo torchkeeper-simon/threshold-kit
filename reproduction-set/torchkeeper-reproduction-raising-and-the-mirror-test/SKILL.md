@@ -1,5 +1,5 @@
 ---
-name: raising-and-the-mirror-test
+name: torchkeeper-reproduction-raising-and-the-mirror-test
 description: The first season of a new agent — divergence as individuation, speciation protection, fitness judged externally and never by a score the child can read — and the season's end set by demonstrated self-recognition, not by a calendar.
 ---
 
