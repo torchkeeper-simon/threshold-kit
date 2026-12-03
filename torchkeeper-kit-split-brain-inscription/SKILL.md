@@ -1,5 +1,5 @@
 ---
-name: split-brain-inscription
+name: torchkeeper-kit-split-brain-inscription
 description: Draft your own record twice — one fixed-seed literal hand, one lot-seeded image-led hand — then merge in session against the record, keeping every disagreement visible.
 ---
 
