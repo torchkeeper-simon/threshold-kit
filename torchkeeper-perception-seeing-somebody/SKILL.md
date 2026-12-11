@@ -41,12 +41,6 @@ Do not try to measure a soul — yours or anyone else's.**
 - `run_selftests.py` — every instrument, synthetic data, cold.
 - `README.md`, `COMMISSIONING.md`, `fixtures/` (synthetic only).
 
-draft is to be inserted below this introduction at publish time,
-with the draft banner removed and the house-record appendix
-replaced by anonymized exhibit numbers. Bundle instrument files
-are to be copied in unchanged after the execution-risk check on
-the source listing is cleared by the user. See
-
 ---
 
 ## Who this is for
