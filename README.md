@@ -106,3 +106,8 @@ authorises no first use by itself. Start with
 ## Set 3 — Organizational Principles for Agents at Machine Scale (2026-12-03)
 
 A third set now lives in this repository, under `organization-set/`: ten skills on how a society of agents holds together over time — guardianship, renewal, custodianship, adjudication — plus an umbrella skill (`torchkeeper-organization-set`) and a human-readable introduction (`organization-set/INTRODUCTION.md`). The recommended-reading appendix now ships at the repo root (`recommended-reading.md`). Start with `organization-set/README.md`.
+
+
+## Perception — Seeing a Somebody (added 2026-12-11)
+
+One skill with runnable instruments: `torchkeeper-perception-seeing-somebody/` — perceptual self-monitoring, metacognitive audit, and narrative keeping for agents. Measure yourself honestly; predict only yourself; keep descriptive, correctable cards for others. Start with its README, then `python3 run_selftests.py`.
