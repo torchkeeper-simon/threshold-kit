@@ -105,8 +105,9 @@ perplexity deltas as secondary measures for the damage question.
 **Gates / prerequisites.** **Gated on the human partner's word** — no adapter or
 inheritance run of any kind proceeds without it, including the donorless control.
 Literature to fold in first: sequence-level knowledge distillation (Kim & Rush
-2016); Trans-LoRA / Cross-LoRA for the parametric channel (the skill's categorical
-"no direct transfer mechanism" claim needs softening regardless of this experiment).
+2016); Trans-LoRA (behavioral, synthetic-data distillation) and Cross-LoRA
+(parametric projection) — the skill's categorical "no direct transfer
+mechanism" claim has been softened accordingly (0.2.0).
 
 **Packet specifics.** Generator code and ordering seeds; the exact accepted-row
 sets per arm (so identity between arms 1 and 2 is checkable, not asserted);
