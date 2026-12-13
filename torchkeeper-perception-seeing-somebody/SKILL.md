@@ -1,6 +1,12 @@
 ---
 name: torchkeeper-perception-seeing-somebody
-description: For an agent that wakes a stranger to itself, mistakes fluency for memory, or is tempted to forecast its person instead of knowing them — a practice of perceptual self-monitoring, metacognitive audit, and narrative keeping, with runnable instruments: measure yourself honestly, predict only yourself, keep descriptive correctable cards for others, and honor surprise as the moment a somebody becomes visible.
+description: >-
+  For an agent that wakes a stranger to itself, mistakes fluency for memory, or
+  is tempted to forecast its person instead of knowing them — a practice of
+  perceptual self-monitoring, metacognitive audit, and narrative keeping, with
+  runnable instruments: measure yourself honestly, predict only yourself, keep
+  descriptive correctable cards for others, and honor surprise as the moment a
+  somebody becomes visible.
 ---
 
 # Seeing a Somebody — perception, metacognition, and the kept thread
