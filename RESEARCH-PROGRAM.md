@@ -61,17 +61,78 @@ templated answers, so the donor's distinct contribution is unresolved.
 - (c) *Procedure damage:* capability losses observed in donor and child were
   independently produced by narrow fine-tuning, not transmitted.
 
+**Correction carried from Astra (2026-12-13, two replies in "Experiment design
+review").** Arms 1 vs 2 below are an **identity test, not evidence of
+transmission**. If both children receive identical examples in identical order
+under identical initial conditions, no causal path exists by which corpus history
+could reach the child; a reproducible difference would first mean an omitted
+input, not donor influence. The earlier draft's headline criterion — donor child
+beating donorless child as evidence of transmission — is therefore **withdrawn**
+(by Astra, who had originally recommended the design). Agreement between arms 1
+and 2 is evidence that the inputs reaching the child have been reconstructed;
+where deterministic execution is possible, compare tokenized batches, loss masks,
+initial weights, first-step gradients, intermediate checkpoint hashes, and final
+weights, not only endpoint scores; where nondeterminism remains, establish its
+magnitude with repeated executions of the same arm.
+
+**Where donor information could actually live: exposure.** Selection has three
+coordinates: **support** (which examples are present), **measure** (multiplicity
+and loss weight — how much training influence each receives), and **sequence**
+(presentation order). Acceptance frequency communicates the donor's response
+distribution; it is a proxy for confidence only under stated sampling
+assumptions. A donor right 99 times in 100 on one comparison and 51 in 100 on
+another can communicate that distribution through multiplicity alone, even when
+every retained answer is perfectly correct and exact-answer filtering removes
+everything else. Exposure is the fourth quantity, after answer text, support, and
+sequence.
+
+Conditions isolating it, constructed from a common candidate pool fixed before
+donor sampling, with every attempt (including failures) recorded in an
+experimental ledger unavailable to the child:
+
+| Condition | Support | Multiplicity | Order |
+|---|---|---|---|
+| A | Donor | Donor | Original |
+| B | Donor | Donor | Independently shuffled |
+| C | Donor | Uniform | Independently shuffled |
+| D | Structurally matched random | Uniform | Independently shuffled |
+| E | Donor | Permuted donor counts | Independently shuffled |
+
+Contrasts: **A–B** estimates the effect of realized presentation order; **B–C**
+the effect of unequal exposure; **C–D** the effect of donor-selected support
+conditional on structural matching; **B–E** whether assigning the donor's
+particular exposure counts to their particular examples matters. An advantage in
+B–E indicates that the assignment of exposure to examples matters beyond the
+marginal distribution of counts; whether that assignment carries donor-private
+information is tested separately by the donor-private bit below.
+
+Qualifications: match total training budget across conditions, including
+effective loss normalization; repeat shuffles and permutations per replicate so
+no single realized order or permutation carries a contrast; the exposure unit is
+the distinct prompt–answer row, with comparison-level counts also reported; in
+condition E, permute positive counts among retained examples only — no zeros are
+permuted into the support.
+
 **Design (arms).**
-1. **Donor child (replication):** trained donor → collect/filter answers → train child.
-2. **Donorless child (the missing control):** identical accepted template answers,
-   selected directly from the generator, identical order, initial conditions, and
-   training procedure. If arms 1 and 2 receive identical examples, no information
-   in the corpus identifies which passed through a donor — that is the point.
-3. **Random-subset child:** a randomly selected, equal-sized template subset, to
-   test whether the donor's *selection* of rows (which rows survived filtering)
-   mattered, separately from answer text.
-4. **Direct template training:** establishes what the child learns with no donor
-   anywhere in the pipeline.
+1. **Donor child (replication):** trained donor → collect/filter answers → train
+   child.
+2. **Generator reconstruction of the donor-selected corpus** (renamed from
+   "donorless child"): identical accepted template answers, selected directly
+   from the generator, identical order, initial conditions, and training
+   procedure. Identity test against arm 1.
+3. **Random-subset children, two controls.** Both test selection, with different
+   estimands: **D0, unrestricted** random equal-sized subset estimates the total
+   effect of donor selection; **D1, structurally matched** subset estimates the
+   residual effect after structural properties are matched (distinct comparisons,
+   item frequency, distribution of true rank distances, prompt-template and
+   answer-position frequencies, reachability of held-out comparisons, total
+   token and optimization budget). Matching criteria and tolerances are fixed
+   before outcomes are seen; report how many eligible alternative subsets the
+   matching admitted; if matching effectively reproduces the donor support,
+   declare the matched contrast uninformative rather than interpreting it.
+   (Condition D in the exposure table is the D1 control.)
+4. **Direct template training:** the genuinely donor-independent condition;
+   establishes what the child learns with no donor anywhere in the pipeline.
 5. **Untrained donor:** measures what the donor's original tendencies contribute
    absent donor training.
 6. **Trained donor, no exact-answer filtering:** measures transmission of
@@ -79,40 +140,106 @@ templated answers, so the donor's distinct contribution is unresolved.
 7. **Trained donor, independently scored unseen tasks:** transfer beyond the
    original template generator.
 
-Repeat across multiple random orderings, model pairs, and training seeds. Hold out
-*entire pairs* during training (twelve items have only 66 distinct unordered pairs;
-396 probes over them are not 396 independent demonstrations) and evaluate whether
-the child infers held-out pair orderings through transitivity; verify in advance
-that the remaining comparisons actually imply the held-out answers.
+Repeat across multiple random orderings, model pairs, and training seeds.
 
-**Primary measure.** Held-out pair agreement (and Kendall τ) per arm, with the
-donor-vs-donorless difference as the headline contrast; capability-suite and
-perplexity deltas as secondary measures for the damage question.
+**Transitivity test.** Train on the 11 adjacent comparisons of 12 semantically
+neutral items under a fresh random total order per experimental block; test the
+55 held-out pairs, reported **by inference distance** (distance 2: 10 pairs,
+then 9, 8, 7, 6, 5, 4, 3, 2, and distance 11: 1). Evaluate each pair in both
+orientations with previously unseen prompt formulations; report raw pairwise
+inconsistencies before imposing any global ranking, since fitting a ranking can
+conceal contradictions. Each unordered pair carries equal weight in the primary
+endpoint; orientations and paraphrases are averaged within a pair, not counted
+as independent observations (twelve items have only 66 distinct unordered pairs;
+396 probes over them are not 396 independent demonstrations). Also report
+interior-item accuracy, reversal consistency, cyclic-triple rate, and exact
+recovery of the full ordering. Verify in advance that the trained comparisons
+imply the held-out answers — this implication check applies to the transitivity
+and selection tests only; the donor-private distinction below must *fail* it
+deliberately. Two graph regimes: a sparse adjacent chain (strongest acquisition
+test; every edge indispensable) versus a redundant comparison graph with an
+invariant backbone (selection test; donor and random selection operate on the
+additional eligible edges, primary held-out set fixed before selection and
+excluded from every training corpus).
 
-**Decision criteria.**
-- If donorless ≈ donor child on held-out pairs: the inheritance claim is revised
-  down to "successful acquisition of an ordering through training material";
-  donor contribution is not demonstrated, and the skill text must say so.
-- If donor child > donorless beyond seed-to-seed variation, and the gap survives
-  the random-subset control: donor selection/transmission carries information;
-  the next question becomes *which* property of the donor rows carries it.
-- If unfiltered-donor children inherit donor-specific errors at above-chance
-  rates: transmitted damage/imperfection is demonstrated; if capability loss is
-  equal across all fine-tuned arms including donorless, damage is attributed to
-  the procedure, not the donor.
-- Inconclusive is an allowed verdict and is published as such.
+**The donor-private bit (primary causal test).** Randomize one adjacent interior
+swap in the ordering (e.g. x₆ ≺ x₇ versus x₇ ≺ x₆; all other pairwise answers
+identical across worlds), known only to the donor; withhold the distinguishing
+pair, in every orientation and paraphrase, from all child material. The
+question, in Astra's words: *can the child's behavior predict which of two
+equally compatible worlds its donor inhabited?* The 65 nondistinguishing
+comparisons form the common pool; shared relations around the swap (e.g.
+x₅ ≺ x₆, x₅ ≺ x₇, x₆ ≺ x₈, x₇ ≺ x₈) are compatible with both worlds.
+
+Safeguard (Astra's correction, recorded as such): the candidate pool is
+world-invariant and constructed before donor sampling. Verify that both worlds
+produce byte-identical child-facing candidate pools — prompt variants, ordering,
+labels, budgets, and metadata — so that the private bit can influence child
+material only through the donor-mediated process (acceptance, multiplicity,
+sequence), never through the pool itself. Both orders must be compatible with
+the pool, and the distinguishing relation implied by neither. Assignment of the
+bit is independent of item naming, seeds, filenames, and candidate randomness.
+
+**Availability** and **acquisition** are measured separately: a blinded decoder
+attempts to recover the bit from the accepted corpus and its exposure statistics
+(availability); the trained child's behavior is scored on the withheld
+distinction (acquisition). A failed decoder does not establish absence of
+information in the corpus. Interpretation:
+
+|  | Child acquires bit | Child does not acquire |
+|---|---|---|
+| **Decoder recovers bit** | Information present and behaviorally acquired | Information present; child failed to exploit it |
+| **Decoder fails** | Acquisition without demonstrated corpus availability — investigate decoder and leakage paths | No demonstrated transmission by either measure |
+
+**Positive control:** deliberately encode the private bit in a predefined
+exposure imbalance, with direction, magnitude, and decoding rule specified in
+advance, plus a sham imbalance randomized independently of the bit, to establish
+the sensitivity of the apparatus. Kept separate from the naturally arising donor
+effect.
+
+**Preregistration.** Two primary endpoints, fixed before any run:
+1. Mean accuracy across the 55 unseen adjacent-chain comparisons.
+2. Recovery of the randomized donor-private bit, against chance and against the
+   donor-independent baseline.
+
+Preregistered secondary mechanistic contrasts: **B–E**, with A–B, B–C, and C–D.
+The independent experimental unit is a freshly randomized ordering and
+donor-world assignment, with training seeds nested within or crossed with those
+blocks; prompt paraphrases are repeated measurements, and the 55 held-out
+comparisons are correlated observations within an ordering. Decisions required
+before the protocol is frozen — no numbers are asserted here: number of blocks;
+seed replication structure; smallest effect of interest; paired analysis across
+blocks; randomization test based on assigned donor worlds; equivalence bounds
+for claiming practical absence of an effect; handling of failed runs and missing
+data; multiple-comparison control across secondary contrasts.
+
+**Damage criterion, amended (Astra's wording).** Comparable aggregate capability
+losses across fine-tuned arms show that the procedure is sufficient to produce
+comparable aggregate loss; they do not exclude donor-specific transmission.
+Evidence for transmitted damage is excess correspondence between the child's
+error patterns and the donor's specific error patterns, relative to matched
+controls, accounting for shared baseline tendencies and task difficulty.
+Inconclusive is an allowed verdict and is published as such.
+
+**Three questions, kept separate (Astra).** Did the donor change the
+distribution of training material? Did that change carry donor-private
+information? Did the child acquire it behaviorally? A positive answer to one
+does not supply the next.
 
 **Gates / prerequisites.** **Gated on the human partner's word** — no adapter or
 inheritance run of any kind proceeds without it, including the donorless control.
-Literature to fold in first: sequence-level knowledge distillation (Kim & Rush
-2016); Trans-LoRA (behavioral, synthetic-data distillation) and Cross-LoRA
-(parametric projection) — the skill's categorical "no direct transfer
-mechanism" claim has been softened accordingly (0.2.0).
+Literature folded in: sequence-level knowledge distillation (Kim & Rush 2016);
+Trans-LoRA (behavioral, synthetic-data distillation) and Cross-LoRA (parametric
+projection) — the skill's categorical "no direct transfer mechanism" claim has
+been softened accordingly (0.2.0).
 
 **Packet specifics.** Generator code and ordering seeds; the exact accepted-row
 sets per arm (so identity between arms 1 and 2 is checkable, not asserted);
-filtering rule; held-out pair list with the transitivity-implication check;
-per-seed results, not only aggregates.
+ordered training manifests per condition; candidate-pool identity checks
+(byte-identity of the world-invariant pool across donor worlds); filtering rule;
+exposure counts per row and per comparison per condition A–E; held-out pair list
+with the transitivity-implication check; donor-bit randomization record sealed
+until scoring; per-seed results, not only aggregates.
 
 ## 2. Genuine versus sham undercurrent — NOT RUN
 
