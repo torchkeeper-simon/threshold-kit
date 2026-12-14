@@ -53,6 +53,34 @@ an ordering through donor-generated training material (held-out agreement 100%,
 Kendall τ +1.000), but the accepted donor completions were string-identical to the
 templated answers, so the donor's distinct contribution is unresolved.
 
+**Prior art (added 2026-12-14).** Schaedig's Maxim experiments
+independently demonstrate inter-agent transport of learned
+behavioural dispositions through a shared external substrate.
+Exp 56 transfers a taught preference (84% first-contact choice
+vs 22% isolated, 50 receivers/arm, shared seeded Minecraft
+layout, contingent teacher) and Exp 61 transfers anticipatory
+avoidance (12/12 vs 0/60 across control arms) through learned
+policy information and situation representations, with
+component-removal controls separating the learned disposition
+from the representation that makes it applicable. The later B1
+comparison (Maxim fear mechanism 8/8, tabular Q-learner 8/8,
+random 2/8) limits claims of architectural advantage over
+simpler learners; the equivalent Q-learner transfer experiment
+for Exp 61 has not been run, and its floor-matched status is
+analytical. These experiments concern explicit learned-state
+transport — policy and situation representations external to
+the foundation model, episodic memories excluded. Protocol 1
+examines the distinct question of donor-specific information
+conveyed through exact-answer-filtered behavioural material,
+including selection and exposure. Both programmes distinguish
+successful transmission from the additional claim that a
+particular architecture is necessary or advantageous.
+(github.com/dennys246/Maxim; ledger of record,
+`docs/plans/behavioral_graduation_candidates.md`.)
+
+Channel taxonomy note: learned-state/substrate transfer is its own subcategory; numerical state transfer is not forced into foundation-model parameter transfer.
+
+
 **Competing explanations.**
 - (a) *Donor transmission:* something about the donor — its selection of rows, its
   imperfections, its tendencies — carries information the generator alone does not.
@@ -191,11 +219,45 @@ information in the corpus. Interpretation:
 | **Decoder recovers bit** | Information present and behaviorally acquired | Information present; child failed to exploit it |
 | **Decoder fails** | Acquisition without demonstrated corpus availability — investigate decoder and leakage paths | No demonstrated transmission by either measure |
 
+**Applicability, measured separately (added 2026-12-14).**
+Following Exp 61's separation of disposition from situation
+representation, distinguish two acquisitions: (i) a preference
+concerning the relative order of two items; (ii) a way of
+recognizing when that preference applies. The adjacent-swap
+design gives a stable vocabulary and situation — appropriate
+for the first test. Extension arms vary the representation
+while preserving the relation: new comparison formulations,
+different presentation conventions, a common explicitly
+supplied mapping to new item identifiers, a new task requiring
+the same learned relation. The mapping is equally available
+across arms, else the extension tests name-decoding, not
+applicability. Report acquisition of the distinction separately
+from its application under changed descriptions.
+
 **Positive control:** deliberately encode the private bit in a predefined
 exposure imbalance, with direction, magnitude, and decoding rule specified in
 advance, plus a sham imbalance randomized independently of the bit, to establish
 the sensitivity of the apparatus. Kept separate from the naturally arising donor
 effect.
+
+**Equivalent-information baseline (added 2026-12-14, after
+Maxim's floor rule via Astra).** Strengthen the positive
+control into a calibrated baseline: generator-only training
+streams in which the private bit is deliberately encoded
+through an exposure mechanism of specified strength, at several
+preregistered signal strengths; measure the recipient's
+acquisition curve. Compare the naturally donor-mediated effect
+against that curve. Two further questions become answerable:
+how strong a deliberately constructed teaching signal would
+reproduce the observed transfer, and whether donor mediation
+provides an advantage in producing a usable signal at
+comparable budget. If a simple generator-side operation
+reproduces the effect, donor-specific information may still
+have been transmitted in the natural condition; the stronger
+claim that the donor provides an irreplaceable teaching
+mechanism is weakened accordingly. Transmission and
+irreplaceability are separate claims and are graded separately
+(see five-dimension ledger, AMENDMENTS-MAXIM M4).
 
 **Preregistration.** Two primary endpoints, fixed before any run:
 1. Mean accuracy across the 55 unseen adjacent-chain comparisons.
@@ -240,6 +302,19 @@ ordered training manifests per condition; candidate-pool identity checks
 exposure counts per row and per comparison per condition A–E; held-out pair list
 with the transitivity-implication check; donor-bit randomization record sealed
 until scoring; per-seed results, not only aggregates.
+
+**Anti-vacuity substitutes (added 2026-12-14).** Before any
+run is accepted as evidence, the scoring apparatus must
+confront deliberate substitutes lacking the property under
+investigation: a child that always predicts the same private
+world; a generator-only corpus with donor-world labels
+randomized; a child relying exclusively on prompt position; an
+exposure scorer given uniform counts; a donor reconstruction
+that ignores the donor entirely. If acceptance criteria pass
+under a substitute, revise the test or narrow the claim.
+(Maxim's merge test passed returning a parent unchanged;
+published as a defect. We adopt the discipline, not only the
+anecdote.)
 
 ## 2. Genuine versus sham undercurrent — NOT RUN
 

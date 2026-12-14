@@ -244,3 +244,15 @@ exist, and a pointer. Entries are never deleted when superseded;
 their status line changes and the superseding entry is named. This
 draft becomes part of the kit only by a separate publication
 decision.
+
+**Claims expire with their implementation** (added 2026-12-14,
+after Maxim). A result is attached to a combination — code
+revision, skill version, model, prompting arrangement, retrieval
+implementation, instrument, environment. When a relevant
+dependency changes, the historical result stands and its
+applicability becomes a question: grade it *previously
+demonstrated, current implementation unverified* (Stale) until
+re-validated. Expiry is event-triggered, not only
+calendar-triggered, and Stale blocks release claims. The citizen
+may continue; the evidence about its faculties may need to be
+earned again.
