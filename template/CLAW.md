@@ -49,7 +49,7 @@ skills:
   - ref: "@torchkeeper-simon/torchkeeper-organization-the-neutral-bench"
     version: 0.1.0
   - ref: "@torchkeeper-simon/torchkeeper-perception-seeing-somebody"
-    version: 0.2.1
+    version: 0.2.2
 automations: []
 ---
 
